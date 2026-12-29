@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    /* Couleurs du mode clair */
+    :root {
+      color-scheme: light dark;
+      --fond-haut: #f8fafc;
+      --fond-bas: #e8eef6;
+      --carte: #ffffff;
+      --sous-carte: #f8fafc;
+      --bordure: #e2e8f0;
+      --titre: #0f172a;
+      --texte: #334155;
+      --discret: #64748b;
+      --accent: #2563eb;
+      --accent-doux: #eff6ff;
+      --bouton: #2563eb;
+      --bouton-survol: #1d4ed8;
+    }
+
+    /* Mode sombre : suit le réglage de l'appareil */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond-haut: #0b1220;
+        --fond-bas: #111a2e;
+        --carte: #172135;
+        --sous-carte: #1e2a42;
+        --bordure: #2c3a55;
+        --titre: #f1f5f9;
+        --texte: #cbd5e1;
+        --discret: #94a3b8;
+        --accent: #93c5fd;
+        --accent-doux: #1e3a5f;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--fond-haut), var(--fond-bas));
+      min-height: 100vh;
+      color: var(--texte);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      line-height: 1.7;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--discret);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      background: var(--accent-doux);
+    }
+
+    header, section, footer {
+      background: var(--carte);
+      padding: 30px;
+      margin-bottom: 24px;
+      border: 1px solid var(--bordure);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      scroll-margin-top: 20px;
+    }
+
+    header { text-align: center; }
+
+    h1, h2, h3, h4 { color: var(--titre); line-height: 1.3; }
+    h1 { font-size: 1.8rem; margin: 10px 0; }
+    h2 { font-size: 1.3rem; margin-top: 0; }
+    h3, h4 { margin: 0 0 6px; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .badge {
+      background: var(--accent-doux);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .project-card, .cv-box {
+      background: var(--sous-carte);
+      border: 1px solid var(--bordure);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 15px;
+    }
+
+    .cv-item + .cv-item {
+      border-top: 1px solid var(--bordure);
+      margin-top: 18px;
+      padding-top: 18px;
+    }
+
+    .cv-date { color: var(--discret); font-size: 0.85rem; }
+
+    .btn {
+      display: inline-block;
+      margin: 12px 8px 0 0;
+      padding: 10px 18px;
+      background: var(--bouton);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--bouton-survol);
+      transform: translateY(-2px);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    footer p { overflow-wrap: anywhere; }
+
+    @media (max-width: 480px) {
+      header, section, footer { padding: 20px; }
+      h1 { font-size: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about">À propos</a>
+    <a href="#competences">Compétences</a>
+    <a href="#projets">Projets</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <img src="photo.jpg" alt="Photo de profil" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 15px;">
+    <h1>Bonjour, je suis RAFALIMANANA Harimalala !</h1>
+    <p>Passionné par le web et les nouvelles technologies.</p>
+  </header>
+
+  <section id="about">
+    <h2>À propos de moi</h2>
+    <p>Je commence tout juste à coder et voici mon premier site web !</p>
+  </section>
+
+  <section id="competences">
+    <h2>Mes compétences</h2>
+    <div class="skills">
+      <span class="badge">HTML5</span>
+      <span class="badge">CSS3</span>
+      <span class="badge">Git & GitHub</span>
+      <span class="badge">VS Code</span>
+      <span class="badge">Responsive Design</span>
+    </div>
+  </section>
+
+  <section id="projets">
+    <h2>Mes projets</h2>
+    <div class="project-card">
+      <h3>Mon premier portfolio</h3>
+      <p>Création d'un site web personnel en HTML5 et CSS3 pour présenter mon parcours et mes futures réalisations.</p>
+      <a href="https://docs.google.com/document/d/1TjkxkA1rA65ZGbGZugCLTg_NgZBXcruo7yulptVHTmo/edit?usp=drive_link" class="btn" target="_blank">Voir le projet</a>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <h2>Mon parcours</h2>
+    <div class="cv-box">
+      <div class="cv-item">
+        <h4>🎓 Formation Développement Web</h4>
+        <span class="cv-date">2024 – Présent</span>
+        <p>Apprentissage des bases du web (HTML, CSS,Application Ed-Tech), création d'interfaces claires et structurées.</p>
+      </div>
+      <div class="cv-item">
+        <h4>💼 Autre expérience ou étude</h4>
+        <span class="cv-date">2017 – 2021</span>
+        <p>Etude universitaire en Filière Gestion et Management.</p>
+      </div>
+    </div>
+
+    <a href="mon-cv.pdf" download="CV_Harimalala.pdf" class="btn">📄 Télécharger mon CV (PDF)</a>
+    <a href="mon-lettre.pdf" download="lettre_Harimalala.pdf" class="btn">📄 Télécharger LM (PDF)</a>
+    <a href="mon-dossier.pdf" download="dossier_Harimalala.pdf" class="btn">📄 Télécharger Mes dossiers (PDF)</a>
+  </section>
+
+  <footer id="contact">
+    <h2>Me contacter</h2>
+    <p>Vous pouvez me joindre par e-mail : arkass230@gmail.com</p>
+    <p>                               Tél: 038 97 497 59</p>
+    <p>                          Facebook: Lyame Smith</p>
+  </footer>
+
+</body>
+</html>
