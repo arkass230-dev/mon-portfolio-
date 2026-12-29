@@ -7,37 +7,21 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-    /* Couleurs du mode clair */
+    /* Thème sombre moderne */
     :root {
-      color-scheme: light dark;
-      --fond-haut: #f8fafc;
-      --fond-bas: #e8eef6;
-      --carte: #ffffff;
-      --sous-carte: #f8fafc;
-      --bordure: #e2e8f0;
-      --titre: #0f172a;
-      --texte: #334155;
-      --discret: #64748b;
-      --accent: #2563eb;
-      --accent-doux: #eff6ff;
-      --bouton: #2563eb;
-      --bouton-survol: #1d4ed8;
-    }
-
-    /* Mode sombre : suit le réglage de l'appareil */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --fond-haut: #0b1220;
-        --fond-bas: #111a2e;
-        --carte: #172135;
-        --sous-carte: #1e2a42;
-        --bordure: #2c3a55;
-        --titre: #f1f5f9;
-        --texte: #cbd5e1;
-        --discret: #94a3b8;
-        --accent: #93c5fd;
-        --accent-doux: #1e3a5f;
-      }
+      color-scheme: dark;
+      --fond-haut: #0f172a;
+      --fond-bas: #1a1440;
+      --carte: #172135;
+      --sous-carte: #1e2a42;
+      --bordure: #2c3a55;
+      --titre: #f1f5f9;
+      --texte: #cbd5e1;
+      --discret: #94a3b8;
+      --accent: #c4b5fd;
+      --accent-doux: #2e2459;
+      --bouton: #7c3aed;
+      --bouton-survol: #6d28d9;
     }
 
     html { scroll-behavior: smooth; }
@@ -138,6 +122,17 @@
       transform: translateY(-2px);
     }
 
+    header { border-top: 4px solid var(--bouton); }
+    header img { box-shadow: 0 0 0 4px var(--bouton), 0 0 35px rgba(139, 92, 246, 0.6); }
+
+    .project-card { transition: transform 0.3s, box-shadow 0.3s; }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.35);
+    }
+
+    footer a { color: var(--accent); }
+
     a:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 2px;
@@ -152,7 +147,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .project-card { transition: none; }
+      .btn:hover, .project-card:hover { transform: none; }
     }
   </style>
 </head>
@@ -170,6 +166,8 @@
     <img src="photo.jpg" alt="Photo de profil" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 15px;">
     <h1>Bonjour, je suis RAFALIMANANA Harimalala !</h1>
     <p>Passionné par le web et les nouvelles technologies.</p>
+    <a href="#projets" class="btn">Voir mes projets</a>
+    <a href="#contact" class="btn">Me contacter</a>
   </header>
 
   <section id="about">
@@ -203,25 +201,25 @@
       <div class="cv-item">
         <h4>🎓 Formation Développement Web</h4>
         <span class="cv-date">2024 – Présent</span>
-        <p>Apprentissage des bases du web (HTML, CSS,Application Ed-Tech), création d'interfaces claires et structurées.</p>
+        <p>Apprentissage des bases du web (HTML, CSS, application Ed-Tech), création d'interfaces claires et structurées.</p>
       </div>
       <div class="cv-item">
         <h4>💼 Autre expérience ou étude</h4>
         <span class="cv-date">2017 – 2021</span>
-        <p>Etude universitaire en Filière Gestion et Management.</p>
+        <p>Études universitaires en filière Gestion et Management.</p>
       </div>
     </div>
 
     <a href="mon-cv.pdf" download="CV_Harimalala.pdf" class="btn">📄 Télécharger mon CV (PDF)</a>
     <a href="mon-lettre.pdf" download="lettre_Harimalala.pdf" class="btn">📄 Télécharger LM (PDF)</a>
-    <a href="mon-dossier.pdf" download="dossier_Harimalala.pdf" class="btn">📄 Télécharger Mes dossiers (PDF)</a>
+    <a href="mon-dossier.pdf" download="dossier_Harimalala.pdf" class="btn">📄 Télécharger mes dossiers (PDF)</a>
   </section>
 
   <footer id="contact">
     <h2>Me contacter</h2>
-    <p>Vous pouvez me joindre par e-mail : arkass230@gmail.com</p>
-    <p>                               Tél: 038 97 497 59</p>
-    <p>                          Facebook: Lyame Smith</p>
+    <p>E-mail : <a href="mailto:arkass230@gmail.com">arkass230@gmail.com</a></p>
+    <p>Tél. : <a href="tel:+261389749759">038 97 497 59</a></p>
+    <p>Facebook : Lyame Smith</p>
   </footer>
 <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
 <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
@@ -234,3 +232,4 @@
 </script>
 </body>
 </html>
+
