@@ -223,6 +223,14 @@
     <p>                               Tél: 038 97 497 59</p>
     <p>                          Facebook: Lyame Smith</p>
   </footer>
-
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/a3bba39a-cb50-4296-9679-c3cf3b138fcc/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "a3bba39a-cb50-4296-9679-c3cf3b138fcc" })
+    )
+</script>
 </body>
 </html>
